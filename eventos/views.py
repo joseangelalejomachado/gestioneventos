@@ -13,4 +13,6 @@ def listaeventos(request):
         eventos = eventos.filter(nombre__icontains=nombre)
     else:
         eventos = Evento.objects.all().order_by('nombre')
-    return render(request, 'eventos/lista_eventos.html', {'eventos':eventos})
+        
+    context = {'eventos': eventos, 'nombre': nombre}
+    return render(request, 'eventos/lista_eventos.html', context)
