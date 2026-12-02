@@ -1,0 +1,12 @@
+{% extends 'eventos/base.html' %}
+
+{% block contenido %}
+    <h1>Lista de eventos</h1>
+    <ul>
+        {% for evento in eventos %}
+            <li>{{ evento.nombre }} - {{ evento.direccion }} - Aforo: {{ evento.aforo }}</li>
+        {% empty %}
+            <li>No hay eventos disponibles.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
