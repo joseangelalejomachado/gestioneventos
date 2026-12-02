@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .models import *
 
 # Create your views here.
@@ -14,10 +14,16 @@ def listaeventos(request):
     else:
         eventos = Evento.objects.all().order_by('nombre')
         
-    context = {'eventos': eventos, 'nombre': nombre}
-    return render(request, 'eventos/lista_eventos.html', context)
+    mensaje = request.session.pop("mensaje", "")
+    context = {
+        "eventos": eventos,
+        "nombre": nombre,
+        "mensaje": mensaje,
+    }
+    return render(request, "eventos/lista_eventos.html", context)
 
 def nuevoevento(request):
+    mensaje = ""
     # Si el método es POST, significa que se ha enviado el formulario
     if request.method == "POST":
         nombre = request.POST.get("nombre", "")
@@ -29,4 +35,9 @@ def nuevoevento(request):
         
         evento = Evento(nombre=nombre, direccion=direccion, aforo=aforo)
         evento.save()
-    return render(request, 'eventos/nuevo_evento.html')
+        # Volvemos a página principal donde mostraremos un mensaje
+        mensaje = f"Evento '{nombre}' creado correctamente."
+        request.session["mensaje"] = mensaje
+        return redirect("listaeventos")
+
+    return render(request, 'eventos/nuevo_evento.html', {'mensaje': mensaje})

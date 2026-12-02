@@ -19,4 +19,10 @@
             <li>No hay eventos disponibles.</li>
         {% endfor %}
     </ul>
+
+    <a href="{% url 'nuevoevento' %}">Creación de evento</a>
+
+    {% if mensaje %}
+        <p>{{ mensaje }}</p>
+    {% endif %}
 {% endblock %}
