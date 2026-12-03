@@ -1,6 +1,12 @@
 from django import forms
 from django.utils.html import format_html
 
+# Función validadora: antes de la clase
+def validar_email_evento(valor):
+    if not valor.lower().endswith(("@gmail.com", "@hotmail.com")):
+        raise forms.ValidationError("Usa Gmail o Hotmail.")
+
+
 class EventoForm(forms.Form):
     nombre = forms.CharField(max_length=200, label="Nombre: ", required=True)
     direccion = forms.CharField(max_length=100, label='Dirección: ')
@@ -15,13 +21,20 @@ class EventoForm(forms.Form):
     )
     
     # Datos no existentes en la base de dato, para hacer pruebas - ABAJO
-    email = forms.EmailField(min_length=15, required=True,help_text="Solo se admite @gmail.com y @hotmail.com", error_messages= {
-        "required": "Este campo es obligatorio",
-        "min_length": "El campo debe contener al menos 15 carácteres contando el @",
-    },
-    label="Correo electrónico",      
+    email = forms.EmailField(
+        min_length=15, 
+        required=True,
+        help_text="Solo se admite @gmail.com y @hotmail.com", 
+        error_messages= {
+            "required": "Este campo es obligatorio",
+            "min_length": "El campo debe contener al menos 15 carácteres contando el @",
+        },
+        label="Correo electrónico",      
+        validators=[validar_email_evento],
     )
     
+    # VALIDACIONES, CLEANERS, ETC. - ABAJO
+    # Validación de aforo mínimo permitido
     def clean_aforo(self):
         aforo = self.cleaned_data["aforo"]
     
@@ -30,3 +43,13 @@ class EventoForm(forms.Form):
                 "El aforo mínimo permitido es de 50 personas."
             )
         return aforo
+    # Agrupacion de clean de nombre y direccion 
+    def clean(self):
+        datos = super().clean()
+        nombre = datos.get("nombre")
+        direccion = datos.get("direccion")
+
+        if nombre and direccion and nombre.strip().lower() == direccion.strip().lower():
+            self.add_error("direccion", "La dirección no puede ser igual al nombre.")
+
+        return datos
