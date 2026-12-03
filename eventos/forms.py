@@ -21,3 +21,12 @@ class EventoForm(forms.Form):
     },
     label="Correo electrónico",      
     )
+    
+    def clean_aforo(self):
+        aforo = self.cleaned_data["aforo"]
+    
+        if aforo < 50:
+            raise forms.ValidationError(
+                "El aforo mínimo permitido es de 50 personas."
+            )
+        return aforo
