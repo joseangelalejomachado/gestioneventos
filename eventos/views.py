@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import *
-from .models import EventoForm
+from .forms import EventoForm
 # Create your views here.
 
 def listaeventos(request): 
@@ -23,21 +23,38 @@ def listaeventos(request):
     return render(request, "eventos/lista_eventos.html", context)
 
 def nuevoevento(request):
-    mensaje = ""
-    # Si el método es POST, significa que se ha enviado el formulario
+    
     if request.method == "POST":
-        nombre = request.POST.get("nombre", "")
-        direccion = request.POST.get("direccion", "")
-        aforo = request.POST.get("aforo", "")
-        # Para comprobar en terminal
-        print(f"\b--------\bNombre: {nombre}, Dirección: {direccion}, Aforo: {aforo}\b--------\b")
+        formulario = EventoForm(request.POST) # Para POST, formulario con datos
+        
+        # Métodos recomendado para validar el formulario y obtener los datos is_valid() y cleaned_data
+        if formulario.is_valid():
+            nombre = formulario.cleaned_data["nombre"]
+            direccion = formulario.cleaned_data["direccion"]
+            aforo = formulario.cleaned_data["aforo"]
+                # cleaned_data comprueba que los datos son correctos y los devuelve en un diccionario, evitando ataques de inyección de código y otros problemas de seguridad.
+            evento = Evento.objects.create(nombre=nombre, direccion=direccion, aforo=aforo)
+            return redirect("listaeventos")
+        
+    formulario = EventoForm() # Para GET, formulario vacío
+    
+    return render(request, 'eventos/nuevo_evento.html', {'formulario': formulario})    
+    
+    # mensaje = ""
+    # # Si el método es POST, significa que se ha enviado el formulario
+    # if request.method == "POST":
+        # nombre = request.POST.get("nombre", "")
+        # direccion = request.POST.get("direccion", "")
+        # aforo = request.POST.get("aforo", "")
+        # # Para comprobar en terminal
+        # print(f"\b--------\bNombre: {nombre}, Dirección: {direccion}, Aforo: {aforo}\b--------\b")
         
         
-        evento = Evento(nombre=nombre, direccion=direccion, aforo=aforo)
-        evento.save()
-        # Volvemos a página principal donde mostraremos un mensaje
-        mensaje = f"Evento '{nombre}' creado correctamente."
-        request.session["mensaje"] = mensaje
-        return redirect("listaeventos")
+        # evento = Evento(nombre=nombre, direccion=direccion, aforo=aforo)
+        # evento.save()
+        # # Volvemos a página principal donde mostraremos un mensaje
+        # mensaje = f"Evento '{nombre}' creado correctamente."
+        # request.session["mensaje"] = mensaje
+        # return redirect("listaeventos")
 
-    return render(request, 'eventos/nuevo_evento.html', {'mensaje': mensaje})
+    # return render(request, 'eventos/nuevo_evento.html', {'mensaje': mensaje})
