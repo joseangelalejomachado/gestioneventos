@@ -5,10 +5,9 @@
     <h2>Filtro</h2>
     <form action="" method="get">
         <label for="nombre">Nombre: </label>
-        <input type="text" id="nombre" name="nombre" placeholder="Nombre del evento" value="{{nombre}}">
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre del evento" value="{{ request.GET.nombre }}">
 
-
-        <button type="submit" name="filtrar">Filtrar</button>
+        <button type="submit">Filtrar</button>
     </form>
 
     <!-- Lista de eventos -->
