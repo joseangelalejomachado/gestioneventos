@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import *
-
+from .models import EventoForm
 # Create your views here.
 
 def listaeventos(request): 
