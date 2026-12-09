@@ -15,5 +15,7 @@ class Evento(models.Model):
     disponible = models.BooleanField(default=True)
     email = models.EmailField(max_length=100, blank=True, null=True)
     fecha = models.DateField(blank=True, null=True)
+    precio = models.DecimalField(max_digits=5, decimal_places=2, blank=True, null=True)
+    
     def __str__(self):
         return f"{self.nombre}"

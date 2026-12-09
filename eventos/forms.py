@@ -74,3 +74,14 @@ class EventoForm(forms.ModelForm):
             'direccion': forms.Textarea(attrs={'rows': 2, 'cols': 40}),
             'fecha':forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
         }
+        
+    def clean_precio(self):
+
+        precio = self.cleaned_data["precio"]
+
+        if precio < 0:
+            raise forms.ValidationError(
+                "El precio no puede ser negativo."
+            )
+
+        return precio
