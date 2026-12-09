@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import *
-from .forms import EventoForm
+from .forms import ContactoForm, EventoForm
 from django.contrib import messages
 
 # Create your views here.
@@ -58,3 +58,8 @@ def nuevoevento(request):
         # return redirect("listaeventos")
 
     # return render(request, 'eventos/nuevo_evento.html', {'mensaje': mensaje})
+    
+def contacto(request):
+    formulario = ContactoForm()
+    
+    return render(request, 'eventos/contacto.html', {'formulario': formulario})

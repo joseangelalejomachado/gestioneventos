@@ -19,3 +19,12 @@ class Evento(models.Model):
     
     def __str__(self):
         return f"{self.nombre}"
+    
+class Contacto(models.Model):
+    nombre = models.CharField(max_length=100)
+    email = models.EmailField(max_length=100)
+    mensaje = models.TextField()
+    telefono = models.CharField(max_length=20, blank=True, null=True)
+    
+    def __str__(self):
+        return f"{self.nombre}"

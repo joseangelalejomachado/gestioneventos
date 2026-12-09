@@ -61,6 +61,16 @@ def validar_email_evento(valor):
         # return datos
     
 class EventoForm(forms.ModelForm):
+    # Los campos que declaremos por encima de la clase Meta sobreescriben 
+    # los campos del modelo, por lo que podemos añadir validaciones, help_text, etc.
+    # Por ejemplo, para el campo precio, podemos añadir un validador propio.
+    precio = forms.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        required=False,
+        help_text="El precio no puede ser negativo.",
+    )
+    
     class Meta:
         model = Evento
         fields = '__all__'
@@ -85,3 +95,14 @@ class EventoForm(forms.ModelForm):
             )
 
         return precio
+    
+class ContactoForm(forms.ModelForm):
+    class Meta:
+        model = Contacto
+        fields = '__all__'
+        labels = {
+            'nombre': 'Nombre del contacto',
+            'email': 'Correo electrónico',
+            'mensaje': 'Mensaje del contacto',
+            'telefono': 'Teléfono de contacto',
+        }
