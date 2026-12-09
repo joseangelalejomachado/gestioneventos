@@ -13,6 +13,7 @@ class Evento(models.Model):
     direccion = models.CharField(max_length=100)
     aforo = models.PositiveIntegerField()
     disponible = models.BooleanField(default=True)
+    email = models.EmailField(max_length=100, blank=True, null=True)
     
     def __str__(self):
         return f"{self.nombre}"
