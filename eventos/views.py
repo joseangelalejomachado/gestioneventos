@@ -60,6 +60,14 @@ def nuevoevento(request):
     # return render(request, 'eventos/nuevo_evento.html', {'mensaje': mensaje})
     
 def contacto(request):
-    formulario = ContactoForm()
-    
+    if request.method == "POST":
+        formulario = ContactoForm(request.POST)
+        
+        if formulario.is_valid():
+            formulario.save()
+            messages.success(request, "Evento creado correctamente")
+            return redirect("listaeventos")
+    else:
+        formulario = ContactoForm()
+        
     return render(request, 'eventos/contacto.html', {'formulario': formulario})

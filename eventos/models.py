@@ -23,6 +23,7 @@ class Evento(models.Model):
 class Contacto(models.Model):
     nombre = models.CharField(max_length=100)
     email = models.EmailField(max_length=100)
+    asunto = models.CharField(max_length=100, blank=True, null=True)
     mensaje = models.TextField()
     telefono = models.CharField(max_length=20, blank=True, null=True)
     
