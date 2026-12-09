@@ -30,12 +30,7 @@ def nuevoevento(request):
         
         # Métodos recomendado para validar el formulario y obtener los datos is_valid() y cleaned_data
         if formulario.is_valid():
-            Evento.objects.create(
-                nombre=formulario.cleaned_data["nombre"],
-                direccion=formulario.cleaned_data["direccion"],
-                aforo=formulario.cleaned_data["aforo"],
-                disponible=formulario.cleaned_data["disponible"],
-            )
+            formulario.save()
             
             messages.success(request, "Evento creado correctamente")
             

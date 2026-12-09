@@ -63,4 +63,14 @@ def validar_email_evento(valor):
 class EventoForm(forms.ModelForm):
     class Meta:
         model = Evento
-        fields= '__all__'
+        fields = '__all__'
+        # Si excluimos un campo que pasa por un cleaner en views.py se producirá un error por validación. 
+        # No se deben excluir campos que sea necesarios para la validación.
+        exclude = [""]
+        labels = {
+            'direccion': 'Dirección del evento',
+        }
+        widgets = {
+            'direccion': forms.Textarea(attrs={'rows': 2, 'cols': 40}),
+            'fecha':forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
+        }

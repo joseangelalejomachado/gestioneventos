@@ -14,6 +14,6 @@ class Evento(models.Model):
     aforo = models.PositiveIntegerField()
     disponible = models.BooleanField(default=True)
     email = models.EmailField(max_length=100, blank=True, null=True)
-    
+    fecha = models.DateField(blank=True, null=True)
     def __str__(self):
         return f"{self.nombre}"
