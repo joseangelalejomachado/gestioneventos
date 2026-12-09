@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect
 from .models import *
 from .forms import EventoForm
+from django.contrib import messages
+
 # Create your views here.
 
 def listaeventos(request): 
@@ -23,20 +25,23 @@ def listaeventos(request):
     return render(request, "eventos/lista_eventos.html", context)
 
 def nuevoevento(request):
-    
     if request.method == "POST":
         formulario = EventoForm(request.POST) # Para POST, formulario con datos
         
         # Métodos recomendado para validar el formulario y obtener los datos is_valid() y cleaned_data
         if formulario.is_valid():
-            nombre = formulario.cleaned_data["nombre"]
-            direccion = formulario.cleaned_data["direccion"]
-            aforo = formulario.cleaned_data["aforo"]
-                # cleaned_data comprueba que los datos son correctos y los devuelve en un diccionario, evitando ataques de inyección de código y otros problemas de seguridad.
-            evento = Evento.objects.create(nombre=nombre, direccion=direccion, aforo=aforo)
+            Evento.objects.create(
+                nombre=formulario.cleaned_data["nombre"],
+                direccion=formulario.cleaned_data["direccion"],
+                aforo=formulario.cleaned_data["aforo"],
+                disponible=formulario.cleaned_data["disponible"],
+            )
+            
+            messages.success(request, "Evento creado correctamente")
+            
             return redirect("listaeventos")
-        
-    formulario = EventoForm() # Para GET, formulario vacío
+    else:
+        formulario = EventoForm() # Para GET, formulario vacío
     
     return render(request, 'eventos/nuevo_evento.html', {'formulario': formulario})    
     

@@ -19,6 +19,11 @@ class EventoForm(forms.Form):
                 "Aforo máximo permitido en EL EVENTO",
             ),
     )
+    disponible = forms.BooleanField(
+        label="Disponible",
+        required=False,
+        initial=True,
+    )
     
     # Datos no existentes en la base de dato, para hacer pruebas - ABAJO
     email = forms.EmailField(

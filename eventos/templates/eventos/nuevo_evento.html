@@ -5,7 +5,17 @@
     <form action="" method="post">
         {% csrf_token %}
         <!-- EL Form necesita la declaración de la etiqueta form, el token y el botón de envio -->
-        {{formulario.as_p}}
+        <p>{{formulario.nombre.label_tag}} {{formulario.nombre}} {{formulario.nombre.errors}}</p>
+        <p>{{formulario.direccion.label_tag}} {{formulario.direccion}} {{formulario.direccion.errors}}</p>
+        <p>{{formulario.aforo.label_tag}} {{formulario.aforo}} {{formulario.aforo.errors}}</p>
+        <p>{{formulario.disponible.label_tag}} {{formulario.disponible}} {{formulario.disponible.errors}}</p>
+        <p>{{formulario.email.label_tag}} {{formulario.email}} {{formulario.email.errors}}</p>
+        {% if formulario.email.help_text %}
+            <small>{{formulario.email.help_text}}</small>
+        {% endif %}
+
+
+
         <!-- <label for="nombre">Nombre: </label>
         <input type="text" id="nombre" name="nombre" placeholder="Nombre del evento" required>
         <br><br>
