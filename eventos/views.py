@@ -97,7 +97,7 @@ def eliminarevento(request, pk):
     if request.method == "POST":
         evento.delete()
         
-        messages.success(request, "Eevento eliminado correctamente")
+        messages.success(request, "Evento eliminado correctamente")
         return redirect("listaeventos")
     
     return render(request, "eventos/evento_confirmar.html", {"evento": evento})
@@ -112,7 +112,7 @@ def contacto(request):
             contacto.fecha_creacion = timezone.now()
             contacto.save()
             
-            messages.success(request, "Evento creado correctamente")
+            messages.success(request, "Mensaje enviado correctamente")
             return redirect("listaeventos")
     else:
         formulario = ContactoForm()

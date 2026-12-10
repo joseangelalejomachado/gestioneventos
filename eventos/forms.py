@@ -89,7 +89,7 @@ class EventoForm(forms.ModelForm):
 
         precio = self.cleaned_data["precio"]
 
-        if precio < 0:
+        if precio is not None and precio < 0:
             raise forms.ValidationError(
                 "El precio no puede ser negativo."
             )
