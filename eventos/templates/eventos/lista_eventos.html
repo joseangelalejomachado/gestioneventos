@@ -14,7 +14,7 @@
     <!-- Lista de eventos -->
     <ul>
         {% for evento in eventos %}
-            <li>{{ evento.nombre }} - {{ evento.direccion }} - Aforo: {{ evento.aforo }}</li>
+            <li><a href="{% url 'detalleevento' evento.pk %}">{{ evento.nombre }} - {{ evento.direccion }} - Aforo: {{ evento.aforo }}</a></li>
         {% empty %}
             <li>No hay eventos disponibles.</li>
         {% endfor %}

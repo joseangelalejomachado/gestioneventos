@@ -1,7 +1,8 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from .models import *
 from .forms import ContactoForm, EventoForm
 from django.contrib import messages
+from django.utils import timezone
 
 # Create your views here.
 
@@ -24,6 +25,11 @@ def listaeventos(request):
     }
     return render(request, "eventos/lista_eventos.html", context)
 
+def detalleevento(request, pk):
+    evento = get_object_or_404(Evento, pk=pk)
+    formulario = EventoForm(instance=evento)
+    return render(request, "eventos/detalle_evento.html", {"formulario": formulario,'action': 'detail'})
+
 def nuevoevento(request):
     if request.method == "POST":
         formulario = EventoForm(request.POST) # Para POST, formulario con datos
@@ -38,7 +44,7 @@ def nuevoevento(request):
     else:
         formulario = EventoForm() # Para GET, formulario vacío
     
-    return render(request, 'eventos/nuevo_evento.html', {'formulario': formulario})    
+    return render(request, 'eventos/evento_form.html', {'formulario': formulario})    
     
     # mensaje = ""
     # # Si el método es POST, significa que se ha enviado el formulario
@@ -59,12 +65,38 @@ def nuevoevento(request):
 
     # return render(request, 'eventos/nuevo_evento.html', {'mensaje': mensaje})
     
+def editarevento(request, pk):
+    evento = get_object_or_404(Evento, pk=pk)
+    if request.method == "POST":
+        formulario = EventoForm(request.POST, instance=evento)
+        
+        if formulario.is_valid():
+            formulario.save()
+            
+            messages.success(request, "Evento actualizado correctamente.")
+            return redirect("listaeventos")
+    
+    else:
+        evento = get_object_or_404(Evento, pk=pk)
+        
+        formulario = EventoForm(instance=evento) # Para GET, formulario con datos del evento
+    
+    return render(
+        request,
+        'eventos/evento_form.html',
+        {'formulario': formulario, 'action': 'edit'},
+    )
+    
 def contacto(request):
     if request.method == "POST":
         formulario = ContactoForm(request.POST)
         
         if formulario.is_valid():
-            formulario.save()
+            contacto = formulario.save(commit=False)
+            contacto.usuario_creacion = request.user
+            contacto.fecha_creacion = timezone.now()
+            contacto.save()
+            
             messages.success(request, "Evento creado correctamente")
             return redirect("listaeventos")
     else:

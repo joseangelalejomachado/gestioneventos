@@ -106,3 +106,4 @@ class ContactoForm(forms.ModelForm):
             'mensaje': 'Mensaje del contacto',
             'telefono': 'Teléfono de contacto',
         }
+        exclude = ['usuario_creacion', 'fecha_creacion']
